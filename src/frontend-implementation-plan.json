@@ -1,0 +1,95 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Create credit card processing website with Stripe integration",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create a payment form interface that collects credit card information including card number, expiration date, CVV, and cardholder name",
+      "acceptanceCriteria": [
+        "Form includes fields for card number, expiration date, CVV, and cardholder name",
+        "Form validates input format before submission",
+        "Form displays clear labels and placeholder text"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/PaymentForm.tsx",
+          "operation": "create",
+          "description": "Create PaymentForm component that collects credit card information (card number, expiration date, CVV, cardholder name). Use the stripe component to support Stripe checkout flow. Verify the component's usage instructions before implementing. Include form validation for input format and clear labels/placeholders for all fields. This component will initiate the Stripe checkout session."
+        },
+        {
+          "path": "frontend/src/hooks/useCreateCheckoutSession.ts",
+          "operation": "create",
+          "description": "Create useCreateCheckoutSession hook following the stripe component usage instructions. Use useMutation from @tanstack/react-query and call actor.createCheckoutSession(items, successUrl, cancelUrl). Parse the JSON result, validate that session.url exists and is non-empty, and return the CheckoutSession object. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/PaymentPage.tsx",
+          "operation": "create",
+          "description": "Create PaymentPage component that renders the PaymentForm and handles the checkout flow using useCreateCheckoutSession. On successful session creation, redirect to session.url using window.location.href (not router navigation). Handle errors if session.url is missing. Include the security badge image from frontend/public/assets/generated/security-badge.dim_200x200.png to convey trust."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Display payment confirmation or error messages to the user after transaction processing",
+      "acceptanceCriteria": [
+        "Success message displays when payment is processed successfully",
+        "Error message displays when payment fails with appropriate error details",
+        "User can initiate a new transaction after completion"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/PaymentSuccess.tsx",
+          "operation": "create",
+          "description": "Create PaymentSuccess component that displays a success message when payment is completed. Include a link or button to initiate a new transaction (navigate back to payment page). Use professional styling consistent with the trust theme."
+        },
+        {
+          "path": "frontend/src/pages/PaymentFailure.tsx",
+          "operation": "create",
+          "description": "Create PaymentFailure component that displays an error message when payment fails. Include appropriate error details and a link or button to retry (navigate back to payment page). Use professional styling consistent with the trust theme."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire PaymentSuccess and PaymentFailure components into the router. Add routes for '/payment-success' (PaymentSuccess component) and '/payment-failure' (PaymentFailure component) using @tanstack/router as required by the stripe component usage instructions."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Apply a professional, trustworthy design theme with clean typography and a modern color scheme that conveys security and reliability for financial transactions",
+      "acceptanceCriteria": [
+        "Visual theme is consistent across all pages and components",
+        "Color scheme and typography convey professionalism and trust",
+        "Layout is clean, organized, and easy to navigate"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global styles to establish a professional, trustworthy design theme. Use a modern color palette that conveys security (blues, grays, whites) and clean typography with appropriate font families and sizes. Ensure consistent spacing and layout principles."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind configuration with custom theme colors and typography that convey professionalism and trust for financial transactions. Define colors for primary (trust blue), secondary, success, error states, and neutral backgrounds."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create Layout component that wraps all pages with consistent header, footer, and main content area. Apply the professional design theme established in index.css and tailwind.config.js. Include navigation and branding elements that convey trust and security."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all routes with the Layout component to ensure consistent visual theme across all pages. Wire PaymentPage as the default route for the application."
+        },
+        {
+          "path": "frontend/public/assets/generated/security-badge.dim_200x200.png",
+          "operation": "create",
+          "description": "Wire the generated security badge image (frontend/public/assets/generated/security-badge.dim_200x200.png) into the PaymentPage or Layout component as a static asset to convey trust and encryption. Reference this exact file path in the component."
+        }
+      ]
+    }
+  ]
+}

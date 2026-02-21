@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Credit card processing website with React TypeScript frontend and Motoko backend on Internet Computer, integrating Stripe payment API",
+  "architectural_notes": [
+    "React with TypeScript for frontend (instead of vanilla HTML/CSS/JS)",
+    "Motoko backend on Internet Computer (instead of Node.js/Express)",
+    "Stripe API integration for payment processing"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Professional payment security icon or badge illustration conveying trust and encryption (security-badge.dim_200x200.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-payment-form-interface-that-collects-credit-card-information-including-card-number-expiration-date-cvv-and-cardholder-name",
+      "title": "Create a payment form interface that collects credit card information including card number, expiration date, CVV, and cardholder name",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-display-payment-confirmation-or-error-messages-to-the-user-after-transaction-processing",
+      "title": "Display payment confirmation or error messages to the user after transaction processing",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-professional-trustworthy-design-theme-with-clean-typography-and-a-modern-color-scheme-that-conveys-security-and-reliability-for-financial-transactions",
+      "title": "Apply a professional, trustworthy design theme with clean typography and a modern color scheme that conveys security and reliability for financial transactions",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Payment form interface for credit card processing",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Secure backend processing with Stripe API integration",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Implement Stripe payment processing in the backend to securely handle credit card transactions",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Payment Processor",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

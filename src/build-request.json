@@ -1,0 +1,85 @@
+{
+  "kind": "build_request",
+  "title": "Create credit card processing website with Stripe integration",
+  "projectName": "Payment Processor",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a payment form interface that collects credit card information including card number, expiration date, CVV, and cardholder name",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Form includes fields for card number, expiration date, CVV, and cardholder name",
+        "Form validates input format before submission",
+        "Form displays clear labels and placeholder text"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement Stripe payment processing in the backend to securely handle credit card transactions",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend accepts payment data from frontend",
+        "Backend integrates with Stripe API for payment processing",
+        "Backend returns success or failure status to frontend"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Display payment confirmation or error messages to the user after transaction processing",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Success message displays when payment is processed successfully",
+        "Error message displays when payment fails with appropriate error details",
+        "User can initiate a new transaction after completion"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Apply a professional, trustworthy design theme with clean typography and a modern color scheme that conveys security and reliability for financial transactions",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Visual theme is consistent across all pages and components",
+        "Color scheme and typography convey professionalism and trust",
+        "Layout is clean, organized, and easy to navigate"
+      ]
+    }
+  ],
+  "constraints": [
+    "Must use Motoko for backend instead of Node.js/Express",
+    "Must use React with TypeScript for frontend instead of vanilla HTML/CSS/JavaScript",
+    "Must integrate with Stripe API for actual payment processing"
+  ],
+  "nonGoals": [
+    "Real-time payment notifications",
+    "Support for multiple payment methods beyond credit cards",
+    "User account creation or authentication",
+    "Transaction history or reporting features"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Professional payment security icon or badge illustration conveying trust and encryption (security-badge.dim_200x200.png)"
+    ],
+    "edits": []
+  }
+}

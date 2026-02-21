@@ -1,0 +1,15 @@
+{
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup, defining routes for payment page, success, failure, and Stripe setup pages with Layout wrapper.",
+  "frontend/src/components/Layout.tsx": "Layout component providing consistent header with branding and login button, main content area, and footer with security messaging and attribution.",
+  "frontend/src/components/LoginButton.tsx": "Authentication button component handling Internet Identity login/logout with loading states and visual feedback.",
+  "frontend/src/components/StripeSetup.tsx": "Admin configuration component for setting up Stripe payment processing with secret key and allowed countries input.",
+  "frontend/src/components/UserProfileSetup.tsx": "Modal component for first-time user profile setup, collecting user name after initial login.",
+  "frontend/src/components/PaymentForm.tsx": "Payment form component collecting amount and description, initiating Stripe checkout session with security messaging.",
+  "frontend/src/pages/PaymentPage.tsx": "Main payment page handling authentication checks, Stripe configuration validation, user profile setup, and rendering the payment form with security badge.",
+  "frontend/src/pages/PaymentSuccess.tsx": "Success page displaying payment confirmation message with option to make another payment.",
+  "frontend/src/pages/PaymentFailure.tsx": "Failure page displaying error message with common failure reasons and retry option.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for fetching user profile and Stripe configuration status from backend.",
+  "frontend/src/hooks/useCreateCheckoutSession.ts": "Custom hook for creating Stripe checkout sessions with proper URL construction and JSON parsing validation.",
+  "frontend/src/index.css": "Global styles with OKLCH color system defining professional blue-themed palette for trust and security in both light and dark modes.",
+  "frontend/tailwind.config.js": "Tailwind configuration extending theme with custom colors, border radius, and enhanced shadow utilities for professional financial UI."
+}
